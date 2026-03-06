@@ -1,0 +1,196 @@
+[
+  {
+    "transcript_id": 1,
+    "title": "Transcript 1 - Ladies Readymade Clothing Store (Dharohar, Ahmedabad)",
+    "extraction": {
+      "monthly_revenue_inr": 900000,
+      "net_profit_margin_pct": 45.0,
+      "formal_vs_informal_income": "Approximately 60% formally declared (GST/banking/UPI), 30% cash/informal. Applicant explicitly stated '60 in white, 30 in black'.",
+      "business_description": "Proprietorship ladies readymade garment retail showroom ('Dharohar') in Gurukul, Ahmedabad, selling chaniya choli, crop tops, Indo-Western wear, readymade kurtis, and pant pairs. Shop is rented at Rs 1 Lakh/month; monthly stock purchases of Rs 5-6 Lakhs sourced from Ahmedabad, Jaipur, Mumbai (via broker), and Kolkata. Owner also does custom festival wear manufacturing for Navratri season.",
+      "years_in_business": 6.0,
+      "operational_involvement_rating": {
+        "score": 5,
+        "justification": "Applicant demonstrated detailed knowledge of product categories, multi-city supplier networks, seasonal stocking strategy, margin breakdown, and all four active loan EMIs."
+      },
+      "existing_loans": [
+        {
+          "lender_name": "Piramal",
+          "original_amount_inr": 500000,
+          "purpose": null,
+          "outstanding_amount_inr": null,
+          "emi_inr": 16535,
+          "payment_regularity": "Almost finished / nearly complete"
+        },
+        {
+          "lender_name": "Neo Growth",
+          "original_amount_inr": 900000,
+          "purpose": null,
+          "outstanding_amount_inr": null,
+          "emi_inr": null,
+          "payment_regularity": "Daily deduction of Rs 1,755 from account"
+        },
+        {
+          "lender_name": "IIFL",
+          "original_amount_inr": 511000,
+          "purpose": "Taken around Diwali",
+          "outstanding_amount_inr": null,
+          "emi_inr": 20593,
+          "payment_regularity": null
+        },
+        {
+          "lender_name": "Kinara Capital",
+          "original_amount_inr": 750000,
+          "purpose": null,
+          "outstanding_amount_inr": null,
+          "emi_inr": 24900,
+          "payment_regularity": null
+        }
+      ],
+      "loan_purpose": "Stock expansion for upcoming Navratri season: purchasing cloth from Surat, sourcing borders locally in Ahmedabad, and paying labor advances for custom Chaniya Choli manufacturing.",
+      "comfortable_emi_inr": null,
+      "inventory_value_inr": 2800000
+    }
+  },
+  {
+    "transcript_id": 2,
+    "title": "Transcript 2 - Bakery Manufacturing (Diamond GIDC, Naroda, Ahmedabad)",
+    "extraction": {
+      "monthly_revenue_inr": 2500000,
+      "net_profit_margin_pct": 20.0,
+      "formal_vs_informal_income": "Applicant stated GST-declared revenue is 'a little less' than actual production. Actual monthly output is Rs 25-30 Lakhs but formal (GST) figures are understated; exact split not quantified.",
+      "business_description": "Bakery manufacturing unit at Diamond GIDC, Naroda, Ahmedabad, producing khari, toast, cream rolls, and puffs. Applicant has 17-18 years of total experience in the bakery trade (learned from uncle) and has operated this specific unit for 3.5 years. Net profit margin is 20% after all expenses.",
+      "years_in_business": 17.5,
+      "operational_involvement_rating": {
+        "score": 4,
+        "justification": "Applicant showed strong grasp of production scale, margins, supplier relationships, and expansion plans, but was vague on exact EMI amounts for some loans and required analyst prompting to recall loan details."
+      },
+      "existing_loans": [
+        {
+          "lender_name": "Jana Bank",
+          "original_amount_inr": 3800000,
+          "purpose": "Home loan (transferred from Axis Bank)",
+          "outstanding_amount_inr": null,
+          "emi_inr": 45000,
+          "payment_regularity": null
+        },
+        {
+          "lender_name": null,
+          "original_amount_inr": 700000,
+          "purpose": null,
+          "outstanding_amount_inr": null,
+          "emi_inr": 13000,
+          "payment_regularity": "7-year term"
+        },
+        {
+          "lender_name": "Aabic Finance",
+          "original_amount_inr": 600000,
+          "purpose": "Business loan (February)",
+          "outstanding_amount_inr": null,
+          "emi_inr": 20000,
+          "payment_regularity": null
+        },
+        {
+          "lender_name": null,
+          "original_amount_inr": null,
+          "purpose": "Machinery loan",
+          "outstanding_amount_inr": null,
+          "emi_inr": null,
+          "payment_regularity": "Active / running"
+        }
+      ],
+      "loan_purpose": "New packaging equipment and business expansion into new markets.",
+      "comfortable_emi_inr": null,
+      "inventory_value_inr": 1350000
+    }
+  },
+  {
+    "transcript_id": 3,
+    "title": "Transcript 3 - Online Business - Rosemary Water, Bosom Oil & Cleaning Products",
+    "extraction": {
+      "monthly_revenue_inr": 900000,
+      "net_profit_margin_pct": 22.5,
+      "formal_vs_informal_income": "Approximately 80% cash/informal, 20-25% formally accounted. Only online sales are formal; all offline wholesale transactions are cash. Employee salaries paid in cash.",
+      "business_description": "Sole proprietorship of Ketan Babubhai Dudhat selling self-manufactured wellness and cleaning products — Rosemary water, Bosom oil, and cleaning agents — through online platforms (20-30%) and offline wholesale (70-80%). Products are made from raw materials including mineral water, rosemary flowers, and lubricant oil, then packed and sold. Registered with GST and Udyam; operating for 5-6 years.",
+      "years_in_business": 5.5,
+      "operational_involvement_rating": {
+        "score": 3,
+        "justification": "Applicant understood sales channel split and product ingredients at a surface level, but described lubricant oil as a wellness product ingredient without clarity, and was vague about salaries and formal reporting—raising questions about operational consistency."
+      },
+      "existing_loans": [],
+      "loan_purpose": "Business expansion to scale operations further.",
+      "comfortable_emi_inr": 40000,
+      "inventory_value_inr": null
+    }
+  },
+  {
+    "transcript_id": 7,
+    "title": "Transcript 7 - Laundry Business (Ahmedabad)",
+    "extraction": {
+      "monthly_revenue_inr": 100000,
+      "net_profit_margin_pct": null,
+      "formal_vs_informal_income": null,
+      "business_description": "Laundry and dry-cleaning service business in Ahmedabad, operating for 10 years. Serves restaurant clients on fixed contracts and individual walk-in customers. Daily revenue is variable at Rs 5,000-10,000; monthly revenue is approximately Rs 1 Lakh. Owner has no active loans.",
+      "years_in_business": 10.0,
+      "operational_involvement_rating": {
+        "score": 4,
+        "justification": "Owner demonstrated solid working knowledge of equipment, pricing structure, and customer mix, though was not forthcoming with financial details and needed significant prompting on EMI comfort."
+      },
+      "existing_loans": [],
+      "loan_purpose": "Purchase new laundry machines — two machines quoted at approximately Rs 2 Lakhs and Rs 2.2 Lakhs respectively.",
+      "comfortable_emi_inr": 35000,
+      "inventory_value_inr": null
+    }
+  },
+  {
+    "transcript_id": 11,
+    "title": "Transcript 11 - Battery Shop (Navayuga Battery Works, Guntur)",
+    "extraction": {
+      "monthly_revenue_inr": 7500000,
+      "net_profit_margin_pct": null,
+      "formal_vs_informal_income": "GST-declared annual turnover is Rs 3-4 Crore; stated actual annual turnover is Rs 8-10 Crore across 3 units. Implies approximately 35-40% formal, 60-65% off-books. Applicant acknowledged showing only one firm in GST despite operating three units.",
+      "business_description": "Navayuga Battery Works in Guntur, a multi-unit industrial battery and casting business with 30+ years of industry experience for the owner and 10 years under this firm name. Operates three units with annual turnover of Rs 8-10 Crore; primary markets are Rajkot, Surat, Nagpur, and Delhi. Total business investment is Rs 2.5 Crore across machinery, stock, and receivables.",
+      "years_in_business": 10.0,
+      "operational_involvement_rating": {
+        "score": 5,
+        "justification": "Applicant demonstrated comprehensive command of multi-unit operations, geographic markets, raw material stocks (by tonnage), exact EMI obligations across multiple lenders, and business valuation."
+      },
+      "existing_loans": [
+        {
+          "lender_name": "Maas",
+          "original_amount_inr": 2500000,
+          "purpose": "Business/stock loan against inventory",
+          "outstanding_amount_inr": null,
+          "emi_inr": null,
+          "payment_regularity": "Active, taken over a year ago"
+        },
+        {
+          "lender_name": "SBI",
+          "original_amount_inr": null,
+          "purpose": "Home loan",
+          "outstanding_amount_inr": null,
+          "emi_inr": null,
+          "payment_regularity": "EMI from SBI account"
+        },
+        {
+          "lender_name": "SBI",
+          "original_amount_inr": null,
+          "purpose": "Two-wheeler loan",
+          "outstanding_amount_inr": null,
+          "emi_inr": null,
+          "payment_regularity": "EMI from SBI account"
+        },
+        {
+          "lender_name": "Bandhan Bank",
+          "original_amount_inr": null,
+          "purpose": "Personal loans",
+          "outstanding_amount_inr": null,
+          "emi_inr": null,
+          "payment_regularity": "EMI from Bandhan current account"
+        }
+      ],
+      "loan_purpose": null,
+      "comfortable_emi_inr": 100000,
+      "inventory_value_inr": null
+    }
+  }
+]

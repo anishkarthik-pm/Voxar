@@ -1,0 +1,16 @@
+# Sensitive data — do not commit
+pd-interview-transcripts-merged.txt
+Voxar_PM_Submission_Anish.docx
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Streamlit
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
