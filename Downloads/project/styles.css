@@ -1,0 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+    @tailwind base;
+    @tailwind components;
+    @tailwind utilities;
+
+    @layer base {
+      :root {
+        --background: 0 0% 100%;
+        --foreground: 200 35% 15%;
+        --primary: 195 35% 15%;
+        --border: 210 20% 90%;
+        --radius: 1rem;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .glass {
+      @apply bg-white/70 backdrop-blur-lg border border-white/20;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      @apply bg-secondary;
+    }
+    ::-webkit-scrollbar-thumb {
+      @apply bg-primary/20 rounded-full hover:bg-primary/30 transition-colors;
+    }
