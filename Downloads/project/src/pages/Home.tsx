@@ -49,7 +49,7 @@ import React from 'react';
                     <span className="text-2xl font-serif font-bold tracking-tight text-primary">Bathscape</span>
                   </div>
                   <p className="text-muted-foreground max-w-sm mb-4 leading-relaxed">
-                    The future of bathroom renovation. We combine AI technology with master craftsmanship to deliver luxury spaces in 18 days.
+                    The future of bathroom renovation. We combine AI technology with master craftsmanship to deliver luxury spaces in 7 days.
                   </p>
                   <p className="text-sm text-muted-foreground mb-2">📍 Serving Bangalore · HSR Layout, Koramangala, Indiranagar & more</p>
                   <a

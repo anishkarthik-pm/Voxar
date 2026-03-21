@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Droplets, ShoppingCart } from 'lucide-react';
+import { Menu, X, Droplets, ShoppingCart, UserCircle2 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
@@ -20,7 +20,7 @@ const Navbar = () => {
     { name: 'Estimate', href: '/#estimate' },
     { name: 'Visualizer', href: '/#visualizer' },
     { name: 'Consultation', href: '/#consultation' },
-    { name: 'Gallery', href: '/gallery' },
+    { name: 'Gallery', href: '/#projects' },
     { name: 'Catalogue', href: '/#catalogue' },
   ];
 
@@ -58,6 +58,9 @@ const Navbar = () => {
               <span className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all ${location.pathname === link.href ? 'w-full' : 'w-0 group-hover:w-full'}`} />
             </Link>
           ))}
+          <Link to="/profile" className="p-2 hover:bg-primary/5 rounded-full transition-colors">
+            <UserCircle2 size={20} />
+          </Link>
           <Link to="/cart" className="p-2 hover:bg-primary/5 rounded-full transition-colors relative">
             <ShoppingCart size={20} />
             {totalItems > 0 && (

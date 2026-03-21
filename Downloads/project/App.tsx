@@ -10,6 +10,7 @@ import Gallery from './src/pages/Gallery.tsx';
 import NotFound from './src/pages/NotFound.tsx';
 import { CartProvider } from './src/context/CartContext.tsx';
 import CartPage from './src/pages/Cart.tsx';
+import ProfilePage from './src/pages/Profile.tsx';
 
 const App: React.FC = () => {
   return (
@@ -21,6 +22,7 @@ const App: React.FC = () => {
             <Route path="/" element={<Home />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/cart" element={<CartPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <ToastContainer

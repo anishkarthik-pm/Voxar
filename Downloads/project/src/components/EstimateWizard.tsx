@@ -1,25 +1,62 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, ArrowRight, Ruler, Upload, ListChecks, MessageCircle } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Ruler, Upload, ListChecks, MessageCircle, Minus, Plus, Bath } from 'lucide-react';
+import BookingModal from './BookingModal';
 
 const EstimateWizard = () => {
   const [step, setStep] = useState(1);
+  const [bathroomCount, setBathroomCount] = useState(1);
+  const [sizeCounts, setSizeCounts] = useState({ small: 0, medium: 1, large: 0 });
   const [length, setLength] = useState('');
   const [width, setWidth] = useState('');
-  const [sizeCategory, setSizeCategory] = useState('');
   const [scope, setScope] = useState<string[]>(['tiles', 'fixtures', 'waterproofing']);
   const [selectedTier, setSelectedTier] = useState('');
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [booked, setBooked] = useState<{ date: Date; time: string } | null>(null);
 
   const nextStep = () => setStep(s => s + 1);
-
   const sqft = length && width ? parseFloat(length) * parseFloat(width) : 0;
   const autoSize = sqft < 40 ? 'small' : sqft <= 65 ? 'medium' : 'large';
-  const effectiveSize = sizeCategory || (sqft > 0 ? autoSize : '');
+  const totalSizeCount = sizeCounts.small + sizeCounts.medium + sizeCounts.large;
+  const sizeComplete = totalSizeCount === bathroomCount;
+
+  const adjustBathroomCount = (delta: number) => {
+    const next = Math.min(5, Math.max(1, bathroomCount + delta));
+    setBathroomCount(next);
+    // Reset size counts when bathroom count changes
+    setSizeCounts({ small: 0, medium: next, large: 0 });
+  };
+
+  const adjustSize = (size: keyof typeof sizeCounts, delta: number) => {
+    setSizeCounts(prev => {
+      const newVal = Math.max(0, prev[size] + delta);
+      const othersTotal = Object.entries(prev)
+        .filter(([k]) => k !== size)
+        .reduce((s, [, v]) => s + (v as number), 0);
+      if (newVal + othersTotal > bathroomCount) return prev;
+      return { ...prev, [size]: newVal };
+    });
+  };
+
+  // Auto-update size when single bathroom and manual input
+  const handleDimInput = (field: 'length' | 'width', val: string) => {
+    if (field === 'length') setLength(val);
+    else setWidth(val);
+    if (bathroomCount === 1) {
+      const l = field === 'length' ? parseFloat(val) : parseFloat(length);
+      const w = field === 'width' ? parseFloat(val) : parseFloat(width);
+      if (l && w) {
+        const area = l * w;
+        const detected = area < 40 ? 'small' : area <= 65 ? 'medium' : 'large';
+        setSizeCounts({ small: detected === 'small' ? 1 : 0, medium: detected === 'medium' ? 1 : 0, large: detected === 'large' ? 1 : 0 });
+      }
+    }
+  };
 
   const sizes = [
-    { id: 'small', label: 'Small (<40 sqft)', example: 'e.g., 5×7', icon: '🚿' },
-    { id: 'medium', label: 'Medium (40–65 sqft)', example: 'e.g., 7×8', icon: '🛁' },
-    { id: 'large', label: 'Large (65+ sqft)', example: 'e.g., 9×8', icon: '✨' },
+    { id: 'small' as const, label: 'Small', sub: '<40 sqft', example: 'e.g., 5×7', icon: '🚿' },
+    { id: 'medium' as const, label: 'Medium', sub: '40–65 sqft', example: 'e.g., 7×8', icon: '🛁' },
+    { id: 'large' as const, label: 'Large', sub: '65+ sqft', example: 'e.g., 9×8', icon: '✨' },
   ];
 
   const scopeOptions = [
@@ -64,8 +101,43 @@ const EstimateWizard = () => {
   };
 
   const whatsappMsg = (tier: string) => encodeURIComponent(
-    `Hi! I'm interested in the ${tier} package for my ${effectiveSize || 'bathroom'} (${sqft > 0 ? sqft + ' sqft' : ''}) in Bangalore. Please send me the full quote.`
+    `Hi! I'm interested in the ${tier} package for ${bathroomCount} bathroom(s) in Bangalore. Please send me the full quote.`
   );
+
+  const SizeCounter = ({ size }: { size: typeof sizes[0] }) => {
+    const count = sizeCounts[size.id];
+    const isAutoDetected = bathroomCount === 1 && sqft > 0 && autoSize === size.id;
+    return (
+      <div className={`p-5 rounded-2xl border-2 transition-all ${count > 0 ? 'border-primary bg-primary/5' : 'border-primary/5 bg-white'}`}>
+        <div className="flex items-start justify-between mb-3">
+          <div>
+            <span className="text-2xl block mb-1">{size.icon}</span>
+            <h4 className="font-bold text-sm">{size.label}</h4>
+            <p className="text-xs text-muted-foreground">{size.sub}</p>
+            <p className="text-xs text-muted-foreground">{size.example}</p>
+            {isAutoDetected && <span className="text-[10px] text-primary font-bold mt-1 block">← auto-detected</span>}
+          </div>
+          <div className="flex items-center gap-2 mt-1">
+            <button
+              onClick={() => adjustSize(size.id, -1)}
+              disabled={count === 0}
+              className="w-7 h-7 rounded-full bg-white border border-primary/20 flex items-center justify-center hover:bg-primary/10 disabled:opacity-30 transition-all"
+            >
+              <Minus size={12} />
+            </button>
+            <span className={`w-6 text-center font-bold text-sm ${count > 0 ? 'text-primary' : 'text-muted-foreground'}`}>{count}</span>
+            <button
+              onClick={() => adjustSize(size.id, 1)}
+              disabled={totalSizeCount >= bathroomCount}
+              className="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/80 disabled:opacity-30 transition-all"
+            >
+              <Plus size={12} />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section id="estimate" className="py-24 bg-secondary/30">
@@ -90,72 +162,91 @@ const EstimateWizard = () => {
           </div>
 
           <AnimatePresence mode="wait">
-            {/* STEP 1: Size + sqft */}
+            {/* STEP 1: Bathroom count + size distribution */}
             {step === 1 && (
               <motion.div key="step1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-8">
                 <div className="flex items-center gap-3">
-                  <Ruler className="text-primary" />
-                  <h3 className="text-2xl font-bold">Bathroom Size</h3>
+                  <Bath className="text-primary" />
+                  <h3 className="text-2xl font-bold">Bathrooms to Renovate</h3>
                 </div>
 
-                {/* sqft input */}
+                {/* Bathroom count stepper */}
                 <div className="bg-primary/5 rounded-2xl p-6">
-                  <p className="text-sm font-bold text-primary mb-4">Enter dimensions (in feet)</p>
+                  <p className="text-sm font-bold text-primary mb-4">How many bathrooms?</p>
+                  <div className="flex items-center gap-4">
+                    <button
+                      onClick={() => adjustBathroomCount(-1)}
+                      disabled={bathroomCount <= 1}
+                      className="w-12 h-12 rounded-2xl bg-white border-2 border-primary/20 flex items-center justify-center hover:border-primary disabled:opacity-30 transition-all"
+                    >
+                      <Minus size={18} />
+                    </button>
+                    <div className="flex-1 text-center">
+                      <span className="text-5xl font-serif font-bold text-primary">{bathroomCount}</span>
+                      <p className="text-xs text-muted-foreground mt-1">{bathroomCount === 1 ? 'bathroom' : 'bathrooms'}</p>
+                    </div>
+                    <button
+                      onClick={() => adjustBathroomCount(1)}
+                      disabled={bathroomCount >= 5}
+                      className="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center hover:bg-primary/80 disabled:opacity-30 transition-all"
+                    >
+                      <Plus size={18} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Size distribution */}
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <p className="text-sm font-bold text-muted-foreground">Size breakdown</p>
+                    <p className={`text-xs font-bold ${sizeComplete ? 'text-green-600' : 'text-amber-600'}`}>
+                      {totalSizeCount}/{bathroomCount} assigned {sizeComplete ? '✓' : ''}
+                    </p>
+                  </div>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    {sizes.map(s => <SizeCounter key={s.id} size={s} />)}
+                  </div>
+                </div>
+
+                {/* Optional manual dimension input */}
+                <div className="bg-primary/5 rounded-2xl p-5">
+                  <p className="text-sm font-bold text-primary mb-3">
+                    {bathroomCount === 1 ? 'Enter dimensions for auto-detection (optional)' : 'Reference dimensions (optional)'}
+                  </p>
                   <div className="flex items-center gap-3">
                     <div className="flex-1">
-                      <label className="text-xs text-muted-foreground mb-1 block">Length</label>
+                      <label className="text-xs text-muted-foreground mb-1 block">Length (ft)</label>
                       <input
                         type="number"
                         placeholder="e.g. 7"
                         value={length}
-                        onChange={e => setLength(e.target.value)}
-                        className="w-full px-4 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none text-lg font-bold"
+                        onChange={e => handleDimInput('length', e.target.value)}
+                        className="w-full px-4 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none font-bold"
                       />
                     </div>
-                    <span className="text-2xl text-muted-foreground mt-4">×</span>
+                    <span className="text-xl text-muted-foreground mt-4">×</span>
                     <div className="flex-1">
-                      <label className="text-xs text-muted-foreground mb-1 block">Width</label>
+                      <label className="text-xs text-muted-foreground mb-1 block">Width (ft)</label>
                       <input
                         type="number"
                         placeholder="e.g. 5"
                         value={width}
-                        onChange={e => setWidth(e.target.value)}
-                        className="w-full px-4 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none text-lg font-bold"
+                        onChange={e => handleDimInput('width', e.target.value)}
+                        className="w-full px-4 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none font-bold"
                       />
                     </div>
                     <div className="flex-1 mt-4">
                       <label className="text-xs text-muted-foreground mb-1 block">Area</label>
-                      <div className="px-4 py-3 bg-white rounded-xl border border-primary/10 text-lg font-bold text-primary">
+                      <div className="px-4 py-3 bg-white rounded-xl border border-primary/10 font-bold text-primary">
                         {sqft > 0 ? `${sqft} sqft` : '— sqft'}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs text-muted-foreground text-center -mt-2">Or select a size category below</p>
-
-                <div className="grid md:grid-cols-3 gap-4">
-                  {sizes.map((s) => {
-                    const isAuto = sqft > 0 && s.id === autoSize && !sizeCategory;
-                    const isSelected = sizeCategory === s.id || isAuto;
-                    return (
-                      <button
-                        key={s.id}
-                        onClick={() => setSizeCategory(s.id)}
-                        className={`p-6 rounded-2xl border-2 text-left transition-all hover:shadow-lg ${isSelected ? 'border-primary bg-primary/5' : 'border-primary/5 bg-white hover:border-primary/20'}`}
-                      >
-                        <span className="text-3xl mb-3 block">{s.icon}</span>
-                        <h4 className="font-bold text-base mb-0.5">{s.label}</h4>
-                        <p className="text-xs text-muted-foreground">{s.example}</p>
-                        {isAuto && !sizeCategory && <span className="text-[10px] text-primary font-bold mt-1 block">← auto-detected</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-
                 <button
                   onClick={nextStep}
-                  disabled={!effectiveSize}
+                  disabled={!sizeComplete}
                   className="w-full bg-primary text-white py-4 rounded-2xl font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:scale-[1.01] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
                 >
                   Next: Scope of Work <ArrowRight size={18} />
@@ -163,7 +254,7 @@ const EstimateWizard = () => {
               </motion.div>
             )}
 
-            {/* STEP 2: Scope (optional photo + manual) */}
+            {/* STEP 2: Scope */}
             {step === 2 && (
               <motion.div key="step2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
                 <div className="flex items-center gap-3">
@@ -171,7 +262,6 @@ const EstimateWizard = () => {
                   <h3 className="text-2xl font-bold">Scope of Work</h3>
                 </div>
 
-                {/* Optional photo upload */}
                 <div className="border-2 border-dashed border-primary/20 rounded-2xl p-6 text-center cursor-pointer hover:bg-primary/5 transition-colors group">
                   <Upload size={32} className="mx-auto mb-3 text-primary/30 group-hover:text-primary/50 transition-colors" />
                   <p className="font-bold text-sm text-primary/60">Upload bathroom photo (optional)</p>
@@ -208,13 +298,13 @@ const EstimateWizard = () => {
               </motion.div>
             )}
 
-            {/* STEP 3: 3 renovation tiers with images */}
+            {/* STEP 3: 3 renovation tiers + booking */}
             {step === 3 && (
               <motion.div key="step3" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
                 <div className="text-center mb-8">
                   <h3 className="text-2xl font-bold mb-1">Choose Your Package</h3>
                   <p className="text-muted-foreground text-sm">
-                    For a {effectiveSize} bathroom · {scope.length} scope items · 5–7 day delivery
+                    {bathroomCount} bathroom{bathroomCount > 1 ? 's' : ''} · {scope.length} scope items · 5–7 day delivery
                   </p>
                 </div>
 
@@ -265,18 +355,31 @@ const EstimateWizard = () => {
                   >
                     <MessageCircle size={20} /> Send Quote via WhatsApp
                   </a>
-                  <a
-                    href="#visualizer"
-                    className="flex items-center justify-center gap-2 py-4 rounded-2xl font-bold bg-primary text-white hover:scale-[1.01] transition-transform shadow-xl shadow-primary/20"
-                  >
-                    Book Execution Slot <ArrowRight size={18} />
-                  </a>
+                  {booked ? (
+                    <div className="flex items-center justify-center gap-2 py-4 rounded-2xl font-bold bg-green-50 text-green-700 border-2 border-green-200">
+                      <CheckCircle2 size={20} />
+                      Slot Booked · {booked.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} at {booked.time}
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => setIsBookingOpen(true)}
+                      className="flex items-center justify-center gap-2 py-4 rounded-2xl font-bold bg-primary text-white hover:scale-[1.01] transition-transform shadow-xl shadow-primary/20"
+                    >
+                      Book Execution Slot <ArrowRight size={18} />
+                    </button>
+                  )}
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </div>
+
+      <BookingModal
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        onConfirm={(date, time) => { setBooked({ date, time }); setIsBookingOpen(false); }}
+      />
     </section>
   );
 };

@@ -25,7 +25,7 @@ import React, { useState, useRef } from 'react';
                 REIMAGINE YOUR SANCTUARY
               </span>
               <h1 className="text-5xl md:text-7xl font-serif font-bold text-primary leading-[1.1] mb-8">
-                Luxury Bathrooms, <br />
+                Bathroom Renovation, <br />
                 <span className="text-muted-foreground italic">Simplified.</span>
               </h1>
               <p className="text-xl text-muted-foreground mb-10 max-w-lg leading-relaxed">
