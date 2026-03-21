@@ -2,11 +2,16 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, Palette, Box, Layers } from 'lucide-react';
 import BookingModal from './BookingModal';
+import { useCart } from '../context/CartContext';
+import { useNavigate } from 'react-router-dom';
 
 const Visualizer = () => {
   const [activeLayer, setActiveLayer] = useState('tiles');
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [booked, setBooked] = useState<{ date: Date; time: string } | null>(null);
+
+  const { addItem, clearCart } = useCart();
+  const navigate = useNavigate();
 
   const [selections, setSelections] = useState({
     tiles: 'Artimos White',
@@ -34,8 +39,32 @@ const Visualizer = () => {
   };
 
   const handleBookingConfirm = (date: Date, time: string) => {
+    const tileImgs: Record<string, string> = {
+      'Artimos White': 'https://images.unsplash.com/photo-1560185007-5f0bb1866cab?auto=format&fit=crop&q=80&w=400',
+      'Slate Grey': 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=400',
+      'Artimos Emerald': 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=400',
+    };
+    const vanityImgs: Record<string, string> = {
+      'Oak Float': 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=400',
+      'Navy Gloss': 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=400',
+      'White Minimal': 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=400',
+    };
+    const fixtureImgs: Record<string, string> = {
+      'Matte Black': 'https://images.unsplash.com/photo-1585128719715-46776b56a0d1?auto=format&fit=crop&q=80&w=400',
+      'Brushed Gold': 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=80&w=400',
+      'Chrome Series': 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=400',
+    };
+    const tilePrices: Record<string, number> = { 'Artimos White': 18000, 'Slate Grey': 16000, 'Artimos Emerald': 40000 };
+    const vanityPrices: Record<string, number> = { 'Oak Float': 41000, 'Navy Gloss': 38000, 'White Minimal': 35000 };
+    const fixturePrices: Record<string, number> = { 'Matte Black': 22000, 'Brushed Gold': 40000, 'Chrome Series': 18000 };
+
+    clearCart();
+    addItem({ id: 'viz-tiles', name: `${brands.tiles} ${selections.tiles} Tiles`, brand: brands.tiles, price: `₹${tilePrices[selections.tiles].toLocaleString('en-IN')}`, priceNum: tilePrices[selections.tiles], img: tileImgs[selections.tiles] });
+    addItem({ id: 'viz-vanity', name: `${brands.vanity} ${selections.vanity} Vanity`, brand: brands.vanity, price: `₹${vanityPrices[selections.vanity].toLocaleString('en-IN')}`, priceNum: vanityPrices[selections.vanity], img: vanityImgs[selections.vanity] });
+    addItem({ id: 'viz-fixtures', name: `${brands.fixtures} ${selections.fixtures} Fixtures`, brand: brands.fixtures, price: `₹${fixturePrices[selections.fixtures].toLocaleString('en-IN')}`, priceNum: fixturePrices[selections.fixtures], img: fixtureImgs[selections.fixtures] });
     setBooked({ date, time });
     setIsBookingOpen(false);
+    navigate('/cart');
   };
 
   return (
@@ -119,7 +148,7 @@ const Visualizer = () => {
               </div>
             </div>
 
-            {/* Book Execution Slot */}
+            {/* Book Site Visit */}
             {booked ? (
               <div className="bg-green-50 border border-green-200 rounded-2xl px-5 py-4 text-center">
                 <p className="font-bold text-green-700 text-sm">Slot Booked!</p>
@@ -132,7 +161,7 @@ const Visualizer = () => {
                 onClick={() => setIsBookingOpen(true)}
                 className="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform"
               >
-                Book Execution Slot
+                Book Site Visit
               </button>
             )}
           </div>

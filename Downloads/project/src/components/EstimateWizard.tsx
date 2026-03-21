@@ -3,9 +3,33 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ArrowRight, Upload, ListChecks, MessageCircle, Minus, Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import BookingModal from './BookingModal';
+import { useCart } from '../context/CartContext';
+
+const TIER_SKUS = {
+  essential: [
+    { id: 'ess-tiles', name: 'Kajaria Floor Tiles (Standard)', brand: 'Kajaria', price: '₹8,000', priceNum: 8000, img: 'https://images.unsplash.com/photo-1560185007-5f0bb1866cab?auto=format&fit=crop&q=80&w=400' },
+    { id: 'ess-waterproof', name: 'Wall Waterproofing Treatment', brand: 'Asian Paints', price: '₹6,000', priceNum: 6000, img: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=400' },
+    { id: 'ess-fixtures', name: 'Cera Basic Fixtures Set', brand: 'Cera', price: '₹12,000', priceNum: 12000, img: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=80&w=400' },
+    { id: 'ess-exhaust', name: 'Premium Exhaust Fan', brand: 'Crompton', price: '₹2,500', priceNum: 2500, img: 'https://images.unsplash.com/photo-1585128719715-46776b56a0d1?auto=format&fit=crop&q=80&w=400' },
+  ],
+  standard: [
+    { id: 'std-tiles', name: 'Somany Premium Wall Tiles', brand: 'Somany', price: '₹18,000', priceNum: 18000, img: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=400' },
+    { id: 'std-shower', name: 'Jaquar Maze Shower Set', brand: 'Jaquar', price: '₹14,500', priceNum: 14500, img: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=400' },
+    { id: 'std-vanity', name: 'Hindware Floating Oak Vanity', brand: 'Hindware', price: '₹41,000', priceNum: 41000, img: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=400' },
+    { id: 'std-mirror', name: 'Cera Smart LED Mirror', brand: 'Cera', price: '₹15,000', priceNum: 15000, img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=400' },
+  ],
+  premium: [
+    { id: 'prm-tiles', name: 'Italian Marble Tiles (Morbi)', brand: 'Italian Import', price: '₹55,000', priceNum: 55000, img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=400' },
+    { id: 'prm-shower', name: 'Jaquar Rain Shower System', brand: 'Jaquar', price: '₹35,000', priceNum: 35000, img: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=400' },
+    { id: 'prm-vanity', name: 'Designer Floating Vanity', brand: 'Hindware', price: '₹65,000', priceNum: 65000, img: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&q=80&w=400' },
+    { id: 'prm-mirror', name: 'Cera Smart LED Mirror', brand: 'Cera', price: '₹20,500', priceNum: 20500, img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=400' },
+    { id: 'prm-lighting', name: 'Smart Lighting Kit', brand: 'Philips Hue', price: '₹18,000', priceNum: 18000, img: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=80&w=400' },
+  ],
+};
 
 const EstimateWizard = () => {
   const navigate = useNavigate();
+  const { addItem, clearCart } = useCart();
   const [step, setStep] = useState(1);
   const [sizeCounts, setSizeCounts] = useState({ small: 0, medium: 0, large: 0 });
   const [length, setLength] = useState('');
@@ -92,10 +116,10 @@ const EstimateWizard = () => {
   const SizeCounter = ({ size }: { size: typeof sizes[0] }) => {
     const count = sizeCounts[size.id];
     return (
-      <div className={`p-5 rounded-2xl border-2 transition-all ${count > 0 ? 'border-primary bg-primary/5' : 'border-primary/5 bg-white'}`}>
+      <div className={`p-3 md:p-5 rounded-2xl border-2 transition-all ${count > 0 ? 'border-primary bg-primary/5' : 'border-primary/5 bg-white'}`}>
         <div className="flex items-start justify-between mb-1">
           <div>
-            <span className="text-2xl block mb-1">{size.icon}</span>
+            <span className="text-xl block mb-0.5">{size.icon}</span>
             <h4 className="font-bold text-sm">{size.label}</h4>
             <p className="text-xs text-muted-foreground">{size.sub}</p>
             <p className="text-xs text-muted-foreground">{size.example}</p>
@@ -162,7 +186,7 @@ const EstimateWizard = () => {
                       </p>
                     )}
                   </div>
-                  <div className="grid md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-3 gap-2 md:gap-4">
                     {sizes.map(s => <SizeCounter key={s.id} size={s} />)}
                   </div>
                 </div>
@@ -170,44 +194,47 @@ const EstimateWizard = () => {
                 {/* Manual dimension input — auto-adds to detected size category */}
                 <div className="bg-primary/5 rounded-2xl p-5">
                   <p className="text-sm font-bold text-primary mb-3">Add bathroom by dimensions (auto-detects size)</p>
-                  <div className="flex items-end gap-2">
-                    <div className="flex-1">
-                      <label className="text-xs text-muted-foreground mb-1 block">Length (ft)</label>
-                      <input
-                        type="number"
-                        placeholder="e.g. 7"
-                        value={length}
-                        onChange={e => setLength(e.target.value)}
-                        onKeyDown={e => e.key === 'Enter' && handleAddDimension()}
-                        className="w-full px-3 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none font-bold"
-                      />
-                    </div>
-                    <span className="text-lg text-muted-foreground pb-3">×</span>
-                    <div className="flex-1">
-                      <label className="text-xs text-muted-foreground mb-1 block">Width (ft)</label>
-                      <input
-                        type="number"
-                        placeholder="e.g. 5"
-                        value={width}
-                        onChange={e => setWidth(e.target.value)}
-                        onKeyDown={e => e.key === 'Enter' && handleAddDimension()}
-                        className="w-full px-3 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none font-bold"
-                      />
-                    </div>
-                    <span className="text-lg text-muted-foreground pb-3">=</span>
-                    <div className="flex-1">
-                      <label className="text-xs text-muted-foreground mb-1 block">Area</label>
-                      <div className="px-3 py-3 bg-white rounded-xl border border-primary/10 font-bold text-primary text-sm">
-                        {sqft > 0 ? `${sqft} sqft` : '— sqft'}
+                  {/* Mobile: 2 rows | md+: single row */}
+                  <div className="space-y-2 md:space-y-0 md:flex md:items-end md:gap-2">
+                    {/* Row 1: Length × Width */}
+                    <div className="flex items-end gap-2 flex-1">
+                      <div className="flex-1">
+                        <label className="text-xs text-muted-foreground mb-1 block">Length (ft)</label>
+                        <input
+                          type="number" placeholder="e.g. 7" value={length}
+                          onChange={e => setLength(e.target.value)}
+                          onKeyDown={e => e.key === 'Enter' && handleAddDimension()}
+                          className="w-full px-3 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none font-bold"
+                        />
+                      </div>
+                      <span className="text-lg text-muted-foreground pb-3">×</span>
+                      <div className="flex-1">
+                        <label className="text-xs text-muted-foreground mb-1 block">Width (ft)</label>
+                        <input
+                          type="number" placeholder="e.g. 5" value={width}
+                          onChange={e => setWidth(e.target.value)}
+                          onKeyDown={e => e.key === 'Enter' && handleAddDimension()}
+                          className="w-full px-3 py-3 bg-white rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/20 outline-none font-bold"
+                        />
                       </div>
                     </div>
-                    <button
-                      onClick={handleAddDimension}
-                      disabled={!(parseFloat(length) > 0 && parseFloat(width) > 0)}
-                      className="w-11 h-11 bg-primary text-white rounded-xl flex items-center justify-center hover:bg-primary/80 disabled:opacity-30 transition-all flex-shrink-0"
-                    >
-                      <ArrowRight size={16} />
-                    </button>
+                    {/* Row 2: = Area → */}
+                    <div className="flex items-end gap-2">
+                      <span className="text-lg text-muted-foreground pb-3 hidden md:block">=</span>
+                      <div className="flex-1 md:w-28">
+                        <label className="text-xs text-muted-foreground mb-1 block">= Area</label>
+                        <div className="px-3 py-3 bg-white rounded-xl border border-primary/10 font-bold text-primary text-sm whitespace-nowrap">
+                          {sqft > 0 ? `${sqft} sqft` : '— sqft'}
+                        </div>
+                      </div>
+                      <button
+                        onClick={handleAddDimension}
+                        disabled={!(parseFloat(length) > 0 && parseFloat(width) > 0)}
+                        className="w-11 h-11 bg-primary text-white rounded-xl flex items-center justify-center hover:bg-primary/80 disabled:opacity-30 transition-all flex-shrink-0"
+                      >
+                        <ArrowRight size={16} />
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -345,7 +372,15 @@ const EstimateWizard = () => {
       <BookingModal
         isOpen={isBookingOpen}
         onClose={() => setIsBookingOpen(false)}
-        onConfirm={(date, time) => { setBooked({ date, time }); setIsBookingOpen(false); navigate('/cart'); }}
+        onConfirm={(date, time) => {
+          const tier = (selectedTier as keyof typeof TIER_SKUS) || 'standard';
+          const skus = TIER_SKUS[tier] || TIER_SKUS.standard;
+          clearCart();
+          skus.forEach(sku => addItem(sku));
+          setBooked({ date, time });
+          setIsBookingOpen(false);
+          navigate('/cart');
+        }}
       />
     </section>
   );

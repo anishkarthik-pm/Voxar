@@ -94,25 +94,25 @@ import React, { useState, useRef } from 'react';
 
           {/* Social proof strip */}
           <div className="max-w-7xl mx-auto px-6 mt-14">
-            <div className="flex flex-wrap items-center justify-center gap-8 py-6 border-t border-b border-primary/8">
-              <div className="flex items-center gap-3">
-                <span className="text-3xl font-serif font-bold text-primary">100+</span>
-                <span className="text-sm text-muted-foreground leading-tight">Bathrooms<br/>renovated</span>
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-4 sm:gap-8 py-6 border-t border-b border-primary/8">
+              <div className="flex items-center gap-2">
+                <span className="text-2xl sm:text-3xl font-serif font-bold text-primary">100+</span>
+                <span className="text-xs sm:text-sm text-muted-foreground leading-tight">Bathrooms<br/>renovated</span>
               </div>
               <div className="w-px h-8 bg-primary/10 hidden sm:block" />
-              <div className="flex items-center gap-3">
-                <span className="text-3xl font-serif font-bold text-primary">4.8★</span>
-                <span className="text-sm text-muted-foreground leading-tight">Average<br/>rating</span>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl sm:text-3xl font-serif font-bold text-primary">4.8★</span>
+                <span className="text-xs sm:text-sm text-muted-foreground leading-tight">Average<br/>rating</span>
               </div>
               <div className="w-px h-8 bg-primary/10 hidden sm:block" />
-              <div className="flex items-center gap-3">
-                <span className="text-3xl font-serif font-bold text-primary">5</span>
-                <span className="text-sm text-muted-foreground leading-tight">Day avg.<br/>delivery</span>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl sm:text-3xl font-serif font-bold text-primary">5</span>
+                <span className="text-xs sm:text-sm text-muted-foreground leading-tight">Day avg.<br/>delivery</span>
               </div>
               <div className="w-px h-8 bg-primary/10 hidden sm:block" />
-              <div className="flex items-center gap-3">
-                <span className="text-3xl font-serif font-bold text-primary">📍</span>
-                <span className="text-sm text-muted-foreground leading-tight">Serving<br/>Bangalore</span>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl sm:text-3xl font-serif font-bold text-primary">📍</span>
+                <span className="text-xs sm:text-sm text-muted-foreground leading-tight">Serving<br/>Bangalore</span>
               </div>
             </div>
           </div>

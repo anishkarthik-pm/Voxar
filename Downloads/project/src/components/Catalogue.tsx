@@ -31,22 +31,22 @@ import { useCart } from '../context/CartContext';
       return (
         <section id="catalogue" className="py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
-              <h2 className="text-4xl font-serif font-bold text-primary">Product Catalogue</h2>
-          <div className="flex flex-wrap gap-3">
-            <div className="flex bg-secondary rounded-full p-1">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 md:mb-16 gap-4">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">Product Catalogue</h2>
+          <div className="flex gap-2 overflow-x-auto pb-1 w-full md:w-auto md:flex-wrap md:gap-3 scrollbar-hide">
+            <div className="flex bg-secondary rounded-full p-1 flex-shrink-0">
               {['Fixtures', 'Tiles', 'Vanities'].map(cat => (
-                <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all ${activeCategory === cat ? 'bg-white shadow-sm text-primary' : 'text-muted-foreground hover:text-primary'}`}>{cat}</button>
+                <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-3 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-bold transition-all whitespace-nowrap ${activeCategory === cat ? 'bg-white shadow-sm text-primary' : 'text-muted-foreground hover:text-primary'}`}>{cat}</button>
               ))}
             </div>
-            <div className="flex bg-secondary rounded-full p-1">
+            <div className="flex bg-secondary rounded-full p-1 flex-shrink-0">
               {['Minimal', 'Natural', 'Bold'].map(s => (
-                <button key={s} onClick={() => setActiveStyle(activeStyle === s ? '' : s)} className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all ${activeStyle === s ? 'bg-white shadow-sm text-primary' : 'text-muted-foreground hover:text-primary'}`}>{s}</button>
+                <button key={s} onClick={() => setActiveStyle(activeStyle === s ? '' : s)} className={`px-3 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-bold transition-all whitespace-nowrap ${activeStyle === s ? 'bg-white shadow-sm text-primary' : 'text-muted-foreground hover:text-primary'}`}>{s}</button>
               ))}
             </div>
-            <div className="flex bg-secondary rounded-full p-1">
+            <div className="flex bg-secondary rounded-full p-1 flex-shrink-0">
               {['Under ₹10K', '₹10K–₹50K', 'Above ₹50K'].map(b => (
-                <button key={b} onClick={() => setActiveBudget(activeBudget === b ? '' : b)} className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all ${activeBudget === b ? 'bg-white shadow-sm text-primary' : 'text-muted-foreground hover:text-primary'}`}>{b}</button>
+                <button key={b} onClick={() => setActiveBudget(activeBudget === b ? '' : b)} className={`px-3 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-bold transition-all whitespace-nowrap ${activeBudget === b ? 'bg-white shadow-sm text-primary' : 'text-muted-foreground hover:text-primary'}`}>{b}</button>
               ))}
             </div>
           </div>

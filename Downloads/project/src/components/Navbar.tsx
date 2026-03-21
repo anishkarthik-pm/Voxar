@@ -88,19 +88,29 @@ const Navbar = () => {
           className="absolute top-full left-0 right-0 bg-white border-b border-border p-6 flex flex-col gap-4 md:hidden shadow-xl"
         >
           {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              to={link.href} 
-              className="text-lg font-medium text-primary"
+            <Link
+              key={link.name}
+              to={link.href}
+              className="text-base font-medium text-primary py-1"
               onClick={() => handleLinkClick(link.href)}
             >
               {link.name}
             </Link>
           ))}
-          <Link 
-            to="/#estimate" 
+          <div className="flex gap-3 pt-1 border-t border-border">
+            <Link to="/profile" onClick={() => setIsMobileMenuOpen(false)} className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-primary/20 text-primary font-bold text-sm">
+              <UserCircle2 size={16} /> Profile
+            </Link>
+            <Link to="/cart" onClick={() => setIsMobileMenuOpen(false)} className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-primary/20 text-primary font-bold text-sm relative">
+              <ShoppingCart size={16} />
+              Cart
+              {totalItems > 0 && <span className="absolute top-2 right-2 w-4 h-4 bg-destructive text-white text-[9px] font-bold rounded-full flex items-center justify-center">{totalItems}</span>}
+            </Link>
+          </div>
+          <Link
+            to="/#estimate"
             onClick={() => handleLinkClick('/#estimate')}
-            className="w-full bg-primary text-white py-4 rounded-xl font-bold text-center"
+            className="w-full bg-primary text-white py-3.5 rounded-xl font-bold text-center text-sm"
           >
             Get Free Estimate
           </Link>
