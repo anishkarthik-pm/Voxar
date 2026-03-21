@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Calendar } from 'lucide-react';
 import { format, addDays, startOfToday, isSameDay } from 'date-fns';
+import { useNavigate } from 'react-router-dom';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ const UNAVAILABLE: Record<string, string[]> = {
 };
 
 const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onConfirm }) => {
+  const navigate = useNavigate();
   const today = startOfToday();
   const dates = Array.from({ length: 14 }, (_, i) => addDays(today, i + 1));
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
@@ -42,6 +44,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onConfirm 
       setSelectedDate(null);
       setSelectedTime(null);
       onClose();
+      navigate('/cart');
     }, 1500);
   };
 
@@ -79,7 +82,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onConfirm 
               <>
                 <div className="flex items-center gap-3 mb-6">
                   <Calendar className="text-primary" />
-                  <h3 className="text-xl font-bold">Book Execution Slot</h3>
+                  <h3 className="text-xl font-bold">Book Site Visit</h3>
                 </div>
 
                 {/* Date strip */}

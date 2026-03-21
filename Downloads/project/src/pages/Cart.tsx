@@ -68,6 +68,8 @@ const CartPage: React.FC = () => {
   // Tracking state
   const [scopeStatus, setScopeStatus] = useState<'pending' | 'approved' | 'rejected'>('pending');
   const [designStatus, setDesignStatus] = useState<'pending' | 'approved' | 'rejected'>('pending');
+  const [renovationDone, setRenovationDone] = useState(false);
+  const [qcDone, setQcDone] = useState(false);
 
   // Comments per stage
   const [comments, setComments] = useState<Record<string, Comment[]>>({
@@ -176,7 +178,7 @@ const CartPage: React.FC = () => {
     <div className="min-h-screen bg-white">
       <Navbar />
       <main className="pt-28 pb-24">
-        <div className="max-w-2xl mx-auto px-6">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-primary/60 hover:text-primary mb-8 group">
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> Back to Home
           </Link>
@@ -574,24 +576,37 @@ const CartPage: React.FC = () => {
                   {/* Stage 6: Renovation in Progress */}
                   <TrackStage label="Renovation in Progress" day="Day 4–6"
                     img="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=400"
-                    locked={designStatus !== 'approved'}
+                    locked={designStatus !== 'approved'} done={renovationDone}
                     detail="Daily photo updates via WhatsApp. Work proceeding as per approved design.">
+                    {designStatus === 'approved' && !renovationDone && (
+                      <button onClick={() => setRenovationDone(true)} className="mt-3 w-full py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary/80 transition-colors">
+                        Mark Renovation Complete
+                      </button>
+                    )}
                     {designStatus === 'approved' && <CommentThread stageKey="renovation" />}
                   </TrackStage>
 
                   {/* Stage 7: Quality Check */}
                   <TrackStage label="Quality Check" day="Day 6 · Evening"
                     img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=400"
-                    locked detail="Final walkthrough by senior QC team. Snag list prepared." />
+                    locked={!renovationDone} done={qcDone}
+                    detail="Final walkthrough by senior QC team. Snag list prepared.">
+                    {renovationDone && !qcDone && (
+                      <button onClick={() => setQcDone(true)} className="mt-3 w-full py-2 bg-green-500 text-white text-xs font-bold rounded-xl hover:bg-green-600 transition-colors">
+                        Approve Quality Check
+                      </button>
+                    )}
+                  </TrackStage>
 
                   {/* Stage 8: Handover */}
                   <TrackStage label="Handover & Warranty" day="Day 7"
                     img="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=400"
-                    locked detail="Warranty cards issued. Final photos shared. Enjoy your new bathroom!" />
+                    locked={!qcDone} done={qcDone}
+                    detail="Warranty cards issued. Final photos shared. Enjoy your new bathroom!" />
 
                 </div>
 
-                {scopeStatus === 'approved' && designStatus === 'approved' && (
+                {qcDone && (
                   <button onClick={() => setStep('nps')} className="w-full bg-primary text-white py-4 rounded-2xl font-bold hover:scale-[1.01] transition-transform shadow-xl shadow-primary/20">
                     Handover Complete — Rate Your Experience
                   </button>
